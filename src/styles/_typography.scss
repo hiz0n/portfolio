@@ -1,0 +1,20 @@
+// Font family stacks
+$font-base: var(--font-inter), var(--font-noto-kr), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+// 선택적으로 분리
+$font-en: var(--font-inter), system-ui, sans-serif;
+$font-kr: var(--font-noto-kr), system-ui, sans-serif;
+$font-design: var(--font-anton), sans-serif;
+
+// Sizes
+$fs-body: 16px;
+$fs-h1: 48px;
+$fs-hero: 72px;
+
+// Line heights
+$lh-base: 1.6;
+$lh-tight: 1.1;
+
+// Letter spacing
+$ls-normal: 0;
+$ls-wide: 0.08em;

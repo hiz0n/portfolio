@@ -1,0 +1,29 @@
+@use '../../../../../styles/colors' as *;
+@use '../../../../../styles/typography' as *;
+
+.skillsPanel {
+  width: 100%;
+  min-width: 0;
+}
+
+.introBox {
+  width: 100%;
+  min-height: 72px;
+  padding: 1.8rem 2.0rem;
+  margin-bottom: 3.2rem;
+
+  background: transparent;
+  border: 1px solid $border;
+  border-radius: 2px;
+
+  background-color: rgba(255,255,255,0.15);
+}
+
+.introText {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.86);
+
+  font-family: $font-kr;
+}

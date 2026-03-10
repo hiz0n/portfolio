@@ -1,0 +1,47 @@
+@use "../styles/colors" as *;
+@use "../styles/reset";
+@use "../styles/typography" as *;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: transparent;
+  color: $white;
+  font-family: $font-base;
+  line-height: $lh-base;
+  height: 100%;
+}
+
+html {
+  font-size: 10px;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-size: $fs-body;
+
+  -ms-overflow-style: none;
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+main {
+  position: relative;
+  margin-top: 100px;
+  height: calc(100vh - 100px);
+  z-index: 2;
+  overflow-y: auto;
+  transition: opacity 0.2s ease;
+}
+
+section {
+  scroll-margin-top: 100px;
+}

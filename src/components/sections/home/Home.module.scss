@@ -1,0 +1,274 @@
+@use '../../../styles/colors' as *;
+@use '../../../styles/typography' as *;
+@use '../../../styles/mixin' as *;
+
+.home {
+  position: relative;
+  height: calc(100vh - 100px);
+}
+
+.acColor{
+  color: $ac-green;
+}
+
+.inner{
+  max-width: 1200px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 3.2rem;
+  
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  font-family: $font-design;
+  font-size: 15rem;
+  line-height: 1.05;
+
+  position: relative;
+}
+
+.connector {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+// 상단
+.heroSpread{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.rightGroup{
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.circle{
+    width: 0.9em;
+    height: 0.9em;
+    background-color: $ac-purple;
+    border-radius: 999px;
+    
+    .arrowRight {
+      --color: #fff;
+      width: 100%;
+      height: 100%;
+      border: none;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      // 오른쪽 화살표 방향
+      transform: rotate(180deg);
+
+      // 화살표 공통
+      div,
+      div::before,
+      div::after {
+        background: var(--color);
+        border-radius: 10px;
+      }
+
+    // 가운데 몸통
+    div {
+    position: relative;
+    width: 0.6em;
+    height: 0.07em;
+
+    // 위 날개
+    &::before {
+      content: '';
+      position: absolute;
+      width: 0.4em;
+      height: 0.07em;
+      left: -0.03em;
+      top: -0.02em;
+      transform-origin: left center;
+      transform: rotate(45deg);
+    }
+
+    // 아래 날개
+    &::after {
+      content: '';
+      position: absolute;
+      width: 0.4em;
+      height: 0.07em;
+      left: -0.03em;
+      top: 0.02em;
+      transform-origin: left center;
+      transform: rotate(-45deg);
+    }
+  }
+}
+}
+
+// 중간
+.port{
+    position: relative;
+    width: 1.25em;
+    height: 0.52em;
+    border: 0.04em solid $white;
+    border-radius: 999px;
+    margin: 0 60px;
+  }
+
+  .port::before{
+    content: '';
+    position: absolute;
+    width: 0.75em;
+    height: 0.04em;
+    background-color: $white;
+    top: 50%; left: 50%;
+    border-radius: 99px;
+    transform: translate(-50%, -50%);
+  }
+
+// 하단
+ .blueCircle{
+  position: relative;
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 50%;
+  background-color: $ac-blue;
+  right: 0.65em;
+}
+
+.noiseLeft {
+  width: 1.2em;
+  height: 1.2em;
+  position: absolute;
+  left: -5.5em;
+  top: -0.06em;
+}
+
+.noiseFarLeft {
+  width: 1.2em;
+  height: 1.2em;
+  position: absolute;
+  right: 6.5em;
+  top: -0.06em;
+}
+
+.noiseLeft svg, .noiseFarLeft svg{
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+// 점선
+.connector {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.noiseLeft, .noiseFarLeft {
+  top: -0.1em;
+}
+
+
+.noiseLeft svg,
+.noiseFarLeft svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+
+// 모바일 구현
+/* ====== Desktop/Mobile 토글 ====== */
+.desktopHero { display: block; }
+.mobileHero { display: none; }
+
+/* switchWrap이 JSX에 있으므로 명시(현재 SCSS엔 없음) */
+.switchWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ====== Mobile Only ====== */
+@media (max-width: 767px) {
+  .desktopHero { display: none; }
+  .mobileHero { display: block; }
+
+  .inner {
+    font-size: 17.95vw;
+    line-height: 1.05;
+
+    align-items: center;
+    // padding: 0 3.2rem;
+    justify-content: center;
+  }
+
+  /* 모바일 시안: 타이포는 그대로 크고, 흐름만 세로 스택 */
+  .mobileHero {
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.12em;
+    align-items: center;
+  }
+
+  /* CODE 라인 + port 옆 */
+  .mCodeRow {
+    display: flex;
+    align-items: center;
+    gap: 0.22em;
+    margin-bottom: 0.2em;
+  }
+
+  /* 모바일에서는 port 마진을 데스크톱처럼 크게 두면 깨짐 */
+  .mPort {
+    margin: 0;
+  }
+
+  .mForBetter {
+    line-height: 1.05;
+  }
+
+  /* UX + Switch 라인 */
+  .mUxRow {
+    display: flex;
+    align-items: center;
+    gap: 0.22em;
+  }
+
+  .mSwitch {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .mUxText {
+    display: inline-flex;
+    align-items: baseline;
+  }
+}
+
+
+// 애니메이션
+.structuredChar {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.codeWrap {
+  display: flex;
+  align-items: center;
+}
+
+.codeWrap p,
+.codeWrap .port {
+  display: inline-block;
+  will-change: transform, opacity;
+}

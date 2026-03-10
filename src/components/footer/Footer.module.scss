@@ -1,0 +1,99 @@
+@use "../../styles/colors" as *;
+@use "../../styles/typography" as *;
+
+.footer {
+  width: 100%;
+  height: 10rem;
+  //   background-color: aqua;
+}
+
+.inner {
+  width: 100%;
+  height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 3.2rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+.left,
+.right {
+  margin: 0;
+  font-family: $font-kr;
+  font-weight: 100;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.label {
+  color: $white;
+  font-weight: 800;
+}
+
+.value {
+  color: $gr-300;
+  text-decoration: none;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: $ac-green;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $ac-green;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+.right {
+  text-align: right;
+  color: $gr-300;
+}
+
+/* Mobile */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .footer {
+    height: 8rem;
+  }
+
+  .inner {
+    align-items: flex-start;
+  }
+
+  .right {
+    text-align: left;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer {
+    height: 10rem;
+  }
+
+  .inner {
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .left,
+  .right {
+    font-size: 1.2rem;
+    text-align: center;
+  }
+}

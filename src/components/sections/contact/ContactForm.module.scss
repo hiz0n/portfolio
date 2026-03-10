@@ -1,0 +1,144 @@
+@use "../../../styles/colors" as *;
+@use "../../../styles/typography" as *;
+
+.form {
+  display: grid;
+  gap: 2.4rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+/* ✅ CSS Module 스코프 */
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 1.4rem;
+  border-radius: 1rem;
+  border: 1px solid #ddd;
+  font-family: $font-base;
+  font-size: 1.4rem;
+  transition: border 0.2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: $ac-green;
+  }
+}
+
+.form textarea {
+  resize: vertical;
+  min-height: 18rem; // ✅ 데스크탑 기본 높이감
+}
+
+.button {
+  margin-top: 0.8rem;
+  padding: 1.4rem;
+  border-radius: 1rem;
+  border: none;
+  background: $ac-green;
+  color: $gr-900;
+  font-family: $font-en;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.warning {
+  font-size: 1.3rem;
+  color: crimson;
+  margin: 0;
+}
+
+.success {
+  font-size: 1.3rem;
+  color: green;
+  margin: 0;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+}
+
+/* =========================
+   Tablet (768–1023)
+   - 여백/글자/버튼만 약간 조정
+   - row는 2컬럼 유지(태블릿 가로 여유 있음)
+========================= */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .form {
+    gap: 2rem;
+  }
+
+  .row {
+    gap: 1.6rem;
+  }
+
+  .form input,
+  .form textarea {
+    padding: 1.3rem;
+    font-size: 1.35rem;
+    border-radius: 0.9rem;
+  }
+
+  .form textarea {
+    min-height: 16rem;
+  }
+
+  .button {
+    padding: 1.35rem;
+    border-radius: 0.9rem;
+  }
+}
+
+/* =========================
+   Mobile (≤767)
+   - 1컬럼 전환
+   - padding/폰트 조금 더 줄임
+   - textarea 높이/리사이즈 감도 조절
+========================= */
+@media (max-width: 767px) {
+  .form {
+    gap: 1.6rem;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .form input,
+  .form textarea {
+    padding: 1.2rem;
+    font-size: 1.25rem;
+    border-radius: 0.85rem;
+  }
+
+  .form textarea {
+    min-height: 14rem;
+    resize: none;
+  }
+
+  .button {
+    padding: 1.25rem;
+    border-radius: 0.85rem;
+    font-size: 1.3rem;
+  }
+
+  .warning,
+  .success {
+    font-size: 1.2rem;
+  }
+}

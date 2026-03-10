@@ -1,0 +1,37 @@
+.heroLine {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.left {
+  justify-content: flex-start;
+}
+
+.right {
+  justify-content: flex-end;
+}
+
+.line{
+  position: relative;
+  display: flex;
+  font-size: clamp(6rem, 12.3vw, 15rem);
+  width: 100%;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.full .content{
+    width: 100%;
+}
+
+.deco {
+  position: absolute;
+  z-index: 1;
+}

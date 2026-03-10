@@ -1,0 +1,12 @@
+@function vw($px, $base: 1200){
+    @return ($px / $base) * 100vw;
+}
+
+@mixin fluid-size($min, $ideal, $max, $base: 1200){
+    font-size: clamp(
+        #{$min}rem,
+        #{vw($ideal * 10, $base)},
+        #{$max}rem
+    );
+}
+

@@ -1,0 +1,193 @@
+@use "../../../../styles/colors" as *;
+@use "../../../../styles/typography" as *;
+@use "../../../../styles/mixin" as *;
+
+.aboutSection {
+  width: 100%;
+}
+
+.aboutBody {
+  position: relative;
+  width: 100%;
+  margin-top: 8em; /* HashtagField 아래에서 자연스럽게 시작 */
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ---------- Top copy ---------- */
+
+.topCopyWrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: clamp(4rem, 10vw, 8rem);
+}
+
+.topCopy {
+  position: relative;
+  margin: 0;
+  padding: 1.4rem 2.4rem 1.8rem 2.4rem;
+
+  border: 0.05em solid $border;
+
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(2.4rem, 2.6vw, 3.5rem);
+  font-weight: 600;
+
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-align: center;
+  font-family: $font-kr;
+
+  overflow: visible;
+}
+
+.cornerDots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.topCopy::before,
+.topCopy::after,
+.cornerDots::before,
+.cornerDots::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: $ac-green;
+}
+
+/* 좌상 / 우상 */
+.topCopy::before {
+  top: -4px;
+  left: -4px;
+}
+.topCopy::after {
+  top: -4px;
+  right: -4px;
+}
+
+/* 좌하 / 우하 */
+.cornerDots::before {
+  bottom: -4px;
+  left: -4px;
+}
+.cornerDots::after {
+  bottom: -4px;
+  right: -4px;
+}
+
+/* ---------- 2 column ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.8rem, 3vw, 2.6rem);
+}
+
+.left {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.right {
+  display: block;
+  min-width: 0;
+}
+
+/* ---------- Profile stack (left) ---------- */
+
+.profileStack {
+  position: relative;
+  width: clamp(24rem, 28vw, 34rem);
+  aspect-ratio: 420 / 520;
+  will-change: transform;
+}
+
+.backCard {
+  position: absolute;
+
+  left: 19%;
+  top: 31%;
+  width: 81%;
+  height: 81%;
+
+  background: $gr-500;
+  border: clamp(0.8rem, 1.1vw, 1.3rem) solid $white;
+  box-shadow: 0 25px 100px #32fb0033;
+  border-radius: 2px;
+
+  transform: rotate(8deg);
+}
+
+.photoCard {
+  position: absolute;
+
+  left: 0;
+  top: 7.7%;
+
+  width: 76%;
+  height: 81%;
+
+  background: $white;
+  border-radius: 2px;
+
+  transform: rotate(-6deg);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photoInner {
+  position: relative;
+
+  width: calc(100% - clamp(1.6rem, 1.8vw, 2.6rem));
+  height: calc(100% - clamp(1.6rem, 1.8vw, 2.6rem));
+
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.photo {
+  object-fit: cover;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 4.8rem;
+  }
+
+  .left {
+    justify-content: center;
+    margin-bottom: 8rem;
+  }
+}
+
+// 모바일
+@media (max-width: 767px) {
+  .topCopyWrap {
+    margin-bottom: 5rem;
+  }
+
+  .topCopy {
+    font-size: clamp(1.2rem, 12vw, 2.8rem);
+    padding: 1.2rem 1.6rem;
+  }
+
+  .profileStack {
+    width: clamp(12rem, 68vw, 28rem);
+  }
+}

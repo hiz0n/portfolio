@@ -1,0 +1,240 @@
+@use "../../../../styles/colors" as *;
+@use "../../../../styles/typography" as *;
+@use "../../../../styles/mixin" as *;
+
+.hashtagField {
+  position: relative !important;
+  width: 100%;
+  margin-bottom: 8rem;
+  overflow: visible;
+  // outline: 4px solid red;
+}
+
+/* ───────── Hashtag Area ───────── */
+
+.targetLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0; // ✅ 여기 조절: 0이면 polyLine 상단
+  height: 1px;
+  pointer-events: none;
+  opacity: 0; // 안 보이게
+}
+
+.tagArea {
+  position: relative;
+  width: 100%;
+  margin-bottom: 20rem;
+  z-index: 1;
+  transition: opacity 0.35s ease;
+}
+
+.tagRow {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+
+  gap: clamp(0.45rem, 2.4vw, 2rem);
+  margin-bottom: 2.8rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// 태그 스타일
+.tagChip {
+  padding: clamp(0.4rem, 1.2vw, 0.8rem) clamp(0.95rem, 2.8vw, 2.8rem);
+  border-radius: 999px;
+
+  font-family: $font-en;
+  font-size: clamp(0.95rem, 1.8vw, 1.6rem);
+  letter-spacing: -0.01em;
+
+  user-select: none;
+  white-space: nowrap;
+
+  will-change: transform;
+
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.outlineGreen {
+  background-color: transparent;
+  border: 1px solid $ac-green;
+  color: $ac-green;
+}
+
+.solidWhite {
+  background-color: $ac-green;
+  border: 1px solid $ac-green;
+  color: $white;
+}
+
+.solidGray {
+  background-color: $ac-green;
+  border: 1px solid $ac-green;
+  color: $gr-900;
+}
+
+/* ───────── Green Polyline Area ───────── */
+
+.lineArea {
+  position: relative;
+  width: 100vw;
+  height: 6rem;
+
+  margin-top: 20rem;
+
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.polyLine {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: $ac-green;
+  overflow: hidden;
+}
+
+/* 실제로 움직이는 트랙 */
+.lineTrack {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: max-content;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+
+  transform: translateX(0);
+
+  /* 무한 흐름 애니메이션 */
+  animation: marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.lineContent {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+/* 텍스트 단위 (2개 이상 반복 권장) */
+.lineText {
+  display: inline-block;
+  padding-right: 6rem;
+
+  font-family: $font-design;
+  font-size: clamp(2rem, 3.6rem, 4.4rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: $gr-900;
+}
+
+/* ───────── Animation ───────── */
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-1 * var(--content-width, 0px)));
+  }
+}
+
+.physicsLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  /* 캔버스가 마우스를 받아야 “손으로 파헤치기” 가능 */
+  pointer-events: auto;
+}
+
+/* 물리 켜졌을 때 DOM 칩은 안 보이게 (측정은 이미 끝났음) */
+.tagAreaHidden {
+  pointer-events: none;
+}
+
+/* physicsLayer는 기본적으로 DOM을 가리지 않게 아래에 */
+.physicsPending {
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 캔버스가 준비되면 그때부터 손(마우스) 인터랙션 가능하게 위로 */
+.physicsReady {
+  z-index: 5;
+  pointer-events: auto;
+}
+
+// 테스트
+.debugCanvasLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+}
+.debugCanvasRoot {
+  position: absolute;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+}
+.domOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.domOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  // outline: 2px solid cyan;
+}
+
+.debugCanvasRoot {
+  position: absolute;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+
+  canvas {
+    display: block;
+    background: transparent !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .tagRow {
+    gap: 0.45rem;
+  }
+
+  .tagChip {
+    font-size: 0.86rem;
+    padding: 0.34rem 0.75rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .tagRow {
+    gap: 0.55rem;
+  }
+
+  .tagChip {
+    font-size: 0.92rem;
+    padding: 0.38rem 0.85rem;
+    letter-spacing: -0.02em;
+  }
+}

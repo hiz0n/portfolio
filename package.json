@@ -9,11 +9,18 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@emailjs/browser": "^4.4.1",
+    "framer-motion": "^12.23.26",
+    "matter-js": "^0.20.0",
     "next": "16.1.1",
     "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react-dom": "19.2.3",
+    "sass": "^1.97.1",
+    "styled-components": "^6.1.19"
   },
   "devDependencies": {
+    "@types/node": "25.2.0",
+    "@types/react": "19.2.10",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.1.1"
